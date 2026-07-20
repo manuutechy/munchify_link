@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-19T20:40:00Z",
+  "title": "Design System: Munchify Link Hub",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Sunset Orange", "canonical": "oklch(0.65 0.18 38.1)", "tonalRamp": ["oklch(0.15 0.18 38.1)", "oklch(0.30 0.18 38.1)", "oklch(0.45 0.18 38.1)", "oklch(0.60 0.18 38.1)", "oklch(0.65 0.18 38.1)", "oklch(0.75 0.15 38.1)", "oklch(0.85 0.10 38.1)", "oklch(0.95 0.05 38.1)"] },
+      "neutral-bg": { "role": "neutral", "displayName": "Pure Canvas White", "canonical": "oklch(1.000 0.000 0)", "tonalRamp": ["oklch(0.10 0 0)", "oklch(0.25 0 0)", "oklch(0.40 0 0)", "oklch(0.60 0 0)", "oklch(0.80 0 0)", "oklch(0.90 0 0)", "oklch(0.95 0 0)", "oklch(1.00 0 0)"] },
+      "neutral-surface": { "role": "neutral", "displayName": "Cool Surface Tint", "canonical": "oklch(0.975 0.002 38.1)", "tonalRamp": ["oklch(0.12 0.002 38.1)", "oklch(0.28 0.002 38.1)", "oklch(0.44 0.002 38.1)", "oklch(0.60 0.002 38.1)", "oklch(0.76 0.002 38.1)", "oklch(0.88 0.002 38.1)", "oklch(0.94 0.002 38.1)", "oklch(0.975 0.002 38.1)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Brand header" },
+      "body": { "displayName": "Body", "purpose": "Prose and supporting text" }
+    },
+    "shadows": [
+      { "name": "Interactive Glow", "value": "0 8px 30px rgba(255, 95, 0, 0.08)", "purpose": "Focus glow on links hover" }
+    ],
+    "motion": [
+      { "name": "Standard Snappy Ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Snappy interaction transitions" }
+    ],
+    "breakpoints": [
+      { "name": "mobile-max", "value": "480px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Link Card",
+      "kind": "card",
+      "refersTo": "button-card",
+      "description": "Interactive action card for navigating to external pathways.",
+      "html": "<a href=\"#\" class=\"ds-card-link\"><div class=\"ds-icon-box\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg></div><div class=\"ds-card-info\"><span class=\"ds-card-label\">Label</span><span class=\"ds-card-title\">Link Title</span></div></a>",
+      "css": ".ds-card-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: #ffffff; border: 1px solid rgba(255, 95, 0, 0.12); border-radius: 12px; text-decoration: none; color: #262320; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s; } .ds-card-link:hover { transform: translateY(-2px); border-color: rgba(255, 95, 0, 0.4); box-shadow: 0 8px 30px rgba(255, 95, 0, 0.08); } .ds-icon-box { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255, 95, 0, 0.08); border-radius: 8px; color: #ff5f00; } .ds-card-info { display: flex; flex-direction: column; gap: 2px; } .ds-card-label { font-size: 0.75rem; color: #8c8884; text-transform: uppercase; font-weight: 500; letter-spacing: 0.05em; } .ds-card-title { font-size: 0.95rem; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sun-drenched campus courtyard — bright afternoon light, crisp shadows, energetic student buzz.",
+    "overview": "This system represents a high-performance utility interface designed for students on the move. It rejects the saturated AI cream/beige background cliché in favor of a crisp, pure white canvas where vibrant sunset orange does the branding work.",
+    "keyCharacteristics": [
+      "Instant Speed: 0ms font loading overhead using system fonts",
+      "Vibrant Accentuation: Energetic primary coral-orange highlights",
+      "Tactile Grid: Clear touch boundaries and snappy interactions"
+    ],
+    "rules": [
+      { "name": "The Accent Restraint Rule", "body": "Sunset Orange is used on ≤15% of the viewport. Its presence indicates primary user attention paths.", "section": "colors" },
+      { "name": "The State-Driven Elevation Rule", "body": "Surfaces are flat by default. Shadows appear strictly on hover, active state, or focus states.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use a pure white background (#ffffff) for clean contrast.",
+      "Do use inline SVG icons for all link pathways.",
+      "Do use system fonts for a 0ms loading footprint."
+    ],
+    "donts": [
+      "Don't use a cream or beige background (#fdf6ee).",
+      "Don't use side-stripe borders on cards.",
+      "Don't use gradient text combinations."
+    ]
+  }
+}
