@@ -1,955 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-brand="munchify" data-surface="customer">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Munchify — Campus Fuel, Delivered Hot ⚡</title>
-  <meta name="description" content="Get the Munchify Android App, order food online, join our WhatsApp channel, and connect with campus food delivery in Maseno & Kisumu.">
-  <meta name="theme-color" content="#0B0B0F">
-
-  <!-- OpenGraph / Social Meta Tags -->
-  <meta property="og:title" content="Munchify — Campus Fuel, Delivered Hot">
-  <meta property="og:description" content="Get the app, order food, join the channel & follow Munchify.">
+  <title>Munchify: food delivery in Maseno and Kisumu</title>
+  <meta name="description" content="Order food from Munchify on the Android app or the website. Delivery in Maseno and Kisumu.">
+  <meta name="theme-color" content="#CC4709">
+  <meta property="og:title" content="Munchify: food delivery in Maseno and Kisumu">
+  <meta property="og:description" content="Order on the Android app or the website. Follow Munchify on WhatsApp and Instagram.">
   <meta property="og:image" content="logo.png">
   <meta property="og:type" content="website">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-dark: #0B0B10;
-      --bg-surface: rgba(22, 22, 32, 0.7);
-      --bg-surface-hover: rgba(32, 32, 46, 0.85);
-      --border-color: rgba(255, 255, 255, 0.08);
-      --border-highlight: rgba(255, 107, 0, 0.35);
-      
-      --brand-orange: #FF6B00;
-      --brand-orange-bright: #FF8526;
-      --brand-orange-deep: #E04800;
-      --brand-orange-glow: rgba(255, 107, 0, 0.4);
-      --whatsapp-green: #25D366;
-      --instagram-pink: #E1306C;
+      --font-display: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --brand: #E0530F;
+      --brand-action: #CC4709;
+      --brand-hover: #B83F08;
+      --brand-ink: #C2410C;
+      --brand-tint: #FFF3EC;
+      --bg: #F6F5F2;
+      --surface: #FFFFFF;
+      --line: #EBE8E3;
+      --ink: #1C1A17;
+      --ink-2: #6B665F;
+
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-xl: 16px;
+      --t-fast: 100ms;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--brand-action); outline-offset: 2px; border-radius: var(--r-md); }
+
+    /* Orange hero strip: the brand leads on the customer side */
+    .hero { background: var(--brand-action); color: #fff; padding: 28px 20px 36px; }
+    .wrap { width: 100%; max-width: 440px; margin: 0 auto; }
+    .logo-card { display: inline-flex; background: var(--surface); border-radius: var(--r-lg); padding: 8px 14px; }
+    .logo-card img { display: block; height: 34px; width: auto; }
+    .hero h1 {
+      font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.1;
+      letter-spacing: -0.02em; margin-top: 28px; text-wrap: balance;
+    }
+    .hero p { margin-top: 10px; font-size: 16px; color: #fff; max-width: 34ch; }
+
+    /* Main sits over the strip by a fixed overlap */
+    main { padding: 24px 20px 40px; flex: 1; }
+
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 20px; border-radius: var(--r-lg);
+      font-family: var(--font-display); font-weight: 600; font-size: 16px;
+      transition: background-color var(--t-fast), border-color var(--t-fast);
+    }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-primary { background: var(--brand-action); color: #fff; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); margin-top: 10px; }
+    .btn-secondary:hover { border-color: var(--ink-2); }
+    .primary-note { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); text-align: center; }
+
+    .group { margin-top: 32px; }
+    .group h2 { font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--ink-2); margin-bottom: 4px; }
+
+    .list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+    .row {
+      display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px;
+      transition: background-color var(--t-fast);
+    }
+    .row + .row { border-top: 1px solid var(--line); }
+    .row:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+    .row:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+    .row:hover { background: var(--brand-tint); }
+    .row svg.lead { width: 20px; height: 20px; flex: none; color: var(--ink-2); }
+    .row .t { font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 1.3; }
+    .row .s { font-size: 13.5px; color: var(--ink-2); line-height: 1.35; }
+    .row .go { margin-left: auto; width: 16px; height: 16px; flex: none; color: var(--ink-2); }
+
+    /* QR block: useful on a computer, pointless on the phone that is already holding the link */
+    .qr { display: none; margin-top: 32px; align-items: center; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; }
+    .qr img { width: 112px; height: 112px; flex: none; border-radius: var(--r-md); }
+    .qr .t { font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+    .qr .s { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+    @media (hover: hover) and (min-width: 700px) { .qr { display: flex; } }
+
+    .share { margin-top: 24px; width: 100%; background: none; border: 0; color: var(--brand-ink); font: 500 14px var(--font-body); min-height: 44px; cursor: pointer; border-radius: var(--r-md); }
+    .share:hover { text-decoration: underline; }
+
+    footer { padding: 0 20px 32px; }
+    footer .wrap { border-top: 1px solid var(--line); padding-top: 20px; font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; }
+    footer a { color: var(--brand-ink); font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
 
-      --text-white: #FFFFFF;
-      --text-muted: #A1A1B2;
-      --text-dim: #646473;
-
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-
-      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.05);
-      --shadow-orange: 0 12px 36px -6px rgba(255, 107, 0, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      background-color: var(--bg-dark);
-      color: var(--text-white);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100%;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      position: relative;
-      overflow-x: hidden;
-      background: var(--bg-dark);
-    }
-
-    /* Ambient Glowing Background Elements */
-    .bg-glow-top {
-      position: fixed;
-      top: -160px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 650px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(255, 107, 0, 0.18) 0%, rgba(224, 72, 0, 0.06) 45%, transparent 70%);
-      filter: blur(60px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .bg-glow-bottom {
-      position: fixed;
-      bottom: -150px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 500px;
-      height: 350px;
-      background: radial-gradient(circle, rgba(255, 107, 0, 0.12) 0%, transparent 70%);
-      filter: blur(80px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 36px 36px;
-      pointer-events: none;
-      z-index: 0;
-      mask-image: radial-gradient(circle at 50% 30%, black 30%, transparent 80%);
-    }
-
-    /* Main Container */
-    .app-wrapper {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 480px;
-      padding: 36px 20px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    /* Header Section */
-    .header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-    }
-
-    /* Campus Status Live Pill */
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 107, 0, 0.1);
-      border: 1px solid rgba(255, 107, 0, 0.25);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--brand-orange-bright);
-      letter-spacing: 0.5px;
-      margin-bottom: 24px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 12px rgba(255, 107, 0, 0.1);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--brand-orange);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--brand-orange);
-      animation: pulse 2s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    /* Logo & Steam Frame */
-    .logo-container {
-      position: relative;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .steam-effect {
-      position: absolute;
-      top: -30px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100px;
-      height: 50px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .steam-effect svg {
-      width: 14px;
-      height: 50px;
-      opacity: 0;
-    }
-
-    .steam-effect svg path {
-      stroke: var(--brand-orange);
-      stroke-width: 3.5;
-      stroke-linecap: round;
-      fill: none;
-    }
-
-    .steam-effect svg:nth-child(1) { animation: rise 3.8s ease-in-out infinite; }
-    .steam-effect svg:nth-child(2) { animation: rise 3.8s ease-in-out infinite 1.2s; }
-    .steam-effect svg:nth-child(3) { animation: rise 3.8s ease-in-out infinite 2.4s; }
-
-    @keyframes rise {
-      0% { opacity: 0; transform: translateY(12px) scaleX(0.8); }
-      30% { opacity: 0.7; }
-      70% { opacity: 0.2; }
-      100% { opacity: 0; transform: translateY(-20px) scaleX(1.2); }
-    }
-
-    .logo-card {
-      background: linear-gradient(180deg, rgba(30, 30, 44, 0.8) 0%, rgba(18, 18, 26, 0.9) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 16px 28px;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(16px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .logo-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 20px 40px rgba(255, 107, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.25);
-    }
-
-    .logo-img {
-      height: 62px;
-      width: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
-    }
-
-    .logo-fallback {
-      display: none;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 46px;
-      letter-spacing: 3px;
-      color: var(--text-white);
-      line-height: 1;
-    }
-
-    .logo-fallback span {
-      color: var(--brand-orange);
-    }
-
-    .tagline {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.2px;
-      margin-top: 4px;
-    }
-
-    .tagline span {
-      color: var(--text-white);
-      font-weight: 700;
-    }
-
-    /* Links Section */
-    .links-group {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Primary Hero Link Card */
-    .link-card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      color: var(--text-white);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(16px);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      overflow: hidden;
-    }
-
-    .link-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 107, 0, 0.12), transparent 40%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-
-    .link-card:hover::before {
-      opacity: 1;
-    }
-
-    .link-card:hover {
-      background: var(--bg-surface-hover);
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateY(-3px) scale(1.008);
-      box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
-    }
-
-    .link-card:active {
-      transform: translateY(-1px) scale(0.99);
-    }
-
-    /* Featured App Card Variant */
-    .link-card--hero {
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.95) 0%, rgba(214, 58, 0, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: var(--shadow-orange);
-      padding: 22px 20px;
-    }
-
-    .link-card--hero:hover {
-      background: linear-gradient(135deg, #FF7714 0%, #E64300 100%);
-      box-shadow: 0 16px 42px -4px rgba(255, 107, 0, 0.6), 0 0 20px rgba(255, 107, 0, 0.3);
-      border-color: rgba(255, 255, 255, 0.4);
-    }
-
-    .card-badge {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 12px;
-      letter-spacing: 1.2px;
-      background: rgba(0, 0, 0, 0.3);
-      color: #FFF;
-      padding: 3px 10px 2px;
-      border-radius: 6px;
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-right: 16px;
-      transition: transform 0.25s ease;
-    }
-
-    .link-card--hero .icon-box {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .link-card:hover .icon-box {
-      transform: scale(1.08);
-    }
-
-    .icon-box svg {
-      width: 24px;
-      height: 24px;
-      stroke-width: 2;
-    }
-
-    .card-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.25;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .link-card--hero .card-title {
-      font-size: 19px;
-    }
-
-    .card-subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.35;
-      font-weight: 500;
-    }
-
-    .link-card--hero .card-subtitle {
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .card-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.05);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 12px;
-      flex-shrink: 0;
-      transition: all 0.25s ease;
-    }
-
-    .link-card--hero .card-arrow {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .link-card:hover .card-arrow {
-      transform: translateX(4px);
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .card-arrow svg {
-      width: 16px;
-      height: 16px;
-      stroke: var(--text-white);
-      stroke-width: 2.5;
-    }
-
-    /* Secondary Links Grid / Divider */
-    .section-divider {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 10px 0 2px;
-    }
-
-    .divider-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-    }
-
-    .divider-label {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 14px;
-      letter-spacing: 2px;
-      color: var(--text-dim);
-    }
-
-    /* Custom Social Card Highlights */
-    .link-card--whatsapp:hover {
-      border-color: rgba(37, 211, 102, 0.4);
-    }
-    .link-card--whatsapp .icon-box {
-      background: rgba(37, 211, 102, 0.12);
-      border-color: rgba(37, 211, 102, 0.25);
-    }
-    .link-card--whatsapp .icon-box svg {
-      stroke: var(--whatsapp-green);
-    }
-
-    .link-card--instagram:hover {
-      border-color: rgba(225, 48, 108, 0.4);
-    }
-    .link-card--instagram .icon-box {
-      background: rgba(225, 48, 108, 0.12);
-      border-color: rgba(225, 48, 108, 0.25);
-    }
-    .link-card--instagram .icon-box svg {
-      stroke: var(--instagram-pink);
-    }
-
-    /* Desktop Quick Actions Bar (QR Code & Share) */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .action-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      transition: all 0.2s ease;
-    }
-
-    .action-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-white);
-      border-color: rgba(255, 255, 255, 0.15);
-      transform: translateY(-2px);
-    }
-
-    .action-btn:active {
-      transform: translateY(0);
-    }
-
-    .action-btn svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-    }
-
-    /* Footer */
-    .footer {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .footer-locations {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--text-dim);
-    }
-
-    .location-dot {
-      color: var(--brand-orange);
-    }
-
-    .footer-partner-link {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: all 0.2s ease;
-    }
-
-    .footer-partner-link:hover {
-      color: var(--brand-orange-bright);
-      background: rgba(255, 107, 0, 0.1);
-      border-color: rgba(255, 107, 0, 0.25);
-    }
-
-    .copyright {
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-top: 4px;
-    }
-
-    /* Modal Component for QR Code */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 5, 8, 0.85);
-      backdrop-filter: blur(12px);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-card {
-      background: #14141E;
-      border: 1px solid rgba(255, 107, 0, 0.3);
-      border-radius: 24px;
-      padding: 28px 24px;
-      max-width: 340px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.8), 0 0 30px rgba(255, 107, 0, 0.2);
-      transform: scale(0.9);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: scale(1);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: var(--text-muted);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .modal-close:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFF;
-    }
-
-    .modal-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-white);
-    }
-
-    .modal-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .qr-frame {
-      background: #FFFFFF;
-      padding: 16px;
-      border-radius: 16px;
-      display: inline-block;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-      margin-bottom: 16px;
-    }
-
-    .qr-frame img {
-      width: 180px;
-      height: 180px;
-      display: block;
-    }
-
-    /* Floating Toast Notification */
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #1E1E2C;
-      border: 1px solid var(--brand-orange);
-      color: var(--text-white);
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 15px rgba(255,107,0,0.3);
-      z-index: 200;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      background: var(--ink); color: #fff; font-size: 14px; padding: 12px 16px; border-radius: var(--r-md);
+      opacity: 0; pointer-events: none; transition: opacity 120ms;
     }
+    .toast.show { opacity: 1; }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
+    @media (min-width: 700px) {
+      .hero { padding: 40px 20px 48px; }
+      .hero h1 { font-size: 40px; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .steam-effect svg, .status-dot {
-        animation: none !important;
-      }
-      .link-card {
-        transition: none !important;
-      }
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-
-  <!-- Ambient Glow Effects -->
-  <div class="bg-glow-top"></div>
-  <div class="bg-glow-bottom"></div>
-  <div class="bg-grid"></div>
-
-  <div class="app-wrapper">
-
-    <!-- Header Section -->
-    <header class="header">
-      
-      <!-- Live Status Badge -->
-      <div class="status-badge">
-        <span class="status-dot"></span>
-        <span>MASENO & KISUMU · DELIVERING HOT</span>
-      </div>
-
-      <!-- Logo Frame with Steam -->
-      <div class="logo-container">
-        <div class="steam-effect" aria-hidden="true">
-          <svg viewBox="0 0 14 50"><path d="M7 50 C 2 38, 12 30, 7 20 C 2 10, 12 5, 7 0"/></svg>
-          <svg viewBox="0 0 14 50"><path d="M7 50 C 2 38, 12 30, 7 20 C 2 10, 12 5, 7 0"/></svg>
-          <svg viewBox="0 0 14 50"><path d="M7 50 C 2 38, 12 30, 7 20 C 2 10, 12 5, 7 0"/></svg>
-        </div>
-        <div class="logo-card">
-          <img class="logo-img" src="logo.png" alt="Munchify" 
-               onerror="this.style.display='none'; document.querySelector('.logo-fallback').style.display='block';">
-          <div class="logo-fallback">MUNCH<span>IFY</span></div>
-        </div>
-      </div>
-
-      <p class="tagline">Campus fuel, <span>delivered hot ⚡</span></p>
-
-    </header>
-
-    <!-- Links Section -->
-    <main class="links-group">
-
-      <!-- Hero Card 1: Android App -->
-      <a class="link-card link-card--hero" 
-         href="https://play.google.com/store/apps/details?id=com.munchify.app&pcampaignid=web_share" 
-         target="_blank" rel="noopener">
-        <span class="card-badge">NEW · ANDROID</span>
-        <div class="icon-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="3" ry="3"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"></line>
-          </svg>
-        </div>
-        <div class="card-content">
-          <div class="card-title">Get the Android App</div>
-          <div class="card-subtitle">Fast campus ordering, live tracking & exclusive drops</div>
-        </div>
-        <div class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
+  <header class="hero">
+    <div class="wrap">
+      <a class="logo-card" href="https://munchify.co.ke" aria-label="Munchify">
+        <img src="logo.png" alt="Munchify" width="132" height="34">
       </a>
-
-      <!-- Hero Card 2: Web Order -->
-      <a class="link-card" 
-         href="https://munchify.co.ke" 
-         target="_blank" rel="noopener">
-        <div class="icon-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </div>
-        <div class="card-content">
-          <div class="card-title">Order on Website</div>
-          <div class="card-subtitle">No app? Order instantly right from your browser</div>
-        </div>
-        <div class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-      </a>
-
-      <!-- Section Divider -->
-      <div class="section-divider">
-        <div class="divider-line"></div>
-        <span class="divider-label">COMMUNITY & UPDATES</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <!-- Social Link 1: WhatsApp -->
-      <a class="link-card link-card--whatsapp" 
-         href="https://whatsapp.com/channel/0029VbAl4HJ3AzNahYhXgi0H" 
-         target="_blank" rel="noopener">
-        <div class="icon-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-        </div>
-        <div class="card-content">
-          <div class="card-title">WhatsApp VIP Channel</div>
-          <div class="card-subtitle">Daily secret drops, discounts & order updates</div>
-        </div>
-        <div class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-      </a>
-
-      <!-- Social Link 2: Instagram -->
-      <a class="link-card link-card--instagram" 
-         href="https://instagram.com/munchify.delivery" 
-         target="_blank" rel="noopener">
-        <div class="icon-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-        </div>
-        <div class="card-content">
-          <div class="card-title">Instagram</div>
-          <div class="card-subtitle">@munchify.delivery — Tag us in your food drops!</div>
-        </div>
-        <div class="card-arrow">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-      </a>
-
-      <!-- Quick Actions Grid -->
-      <div class="quick-actions">
-        <button class="action-btn" id="openQrBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7"></rect>
-            <rect x="14" y="3" width="7" height="7"></rect>
-            <rect x="14" y="14" width="7" height="7"></rect>
-            <rect x="3" y="14" width="7" height="7"></rect>
-          </svg>
-          Scan App QR
-        </button>
-        <button class="action-btn" id="shareBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-          Share Links
-        </button>
-      </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-locations">
-        <span>MASENO</span>
-        <span class="location-dot">•</span>
-        <span>KISUMU</span>
-      </div>
-      <a class="footer-partner-link" href="https://munchify.co.ke" target="_blank" rel="noopener">
-        Ride or Partner with Munchify →
-      </a>
-      <p class="copyright">© 2026 Munchify Delivery Services. All rights reserved.</p>
-    </footer>
-
-  </div>
-
-  <!-- QR Code Modal -->
-  <div class="modal-overlay" id="qrModal">
-    <div class="modal-card">
-      <button class="modal-close" id="closeQrBtn" aria-label="Close modal">✕</button>
-      <div class="modal-title">Get Munchify App</div>
-      <div class="modal-desc">Scan with your phone camera to download directly from Google Play Store</div>
-      <div class="qr-frame">
-        <!-- High resolution QR code pointing to Android App -->
-        <img id="qrImage" src="" alt="App Download QR Code">
-      </div>
-      <div>
-        <a href="https://play.google.com/store/apps/details?id=com.munchify.app&pcampaignid=web_share" 
-           target="_blank" class="footer-partner-link" style="color: var(--brand-orange-bright); border-color: rgba(255,107,0,0.3);">
-          Open Play Store Directly
-        </a>
-      </div>
+      <h1>Food from Maseno and Kisumu, at your door.</h1>
+      <p>Order on the app or the website. Track your rider live.</p>
     </div>
-  </div>
+  </header>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <span id="toastMsg">Link copied to clipboard!</span>
-  </div>
+  <main>
+    <div class="wrap">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.munchify.app&pcampaignid=web_share" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+        Get the Android app
+      </a>
+      <a class="btn btn-secondary" href="https://munchify.co.ke" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg>
+        Order on the website
+      </a>
+      <p class="primary-note">No app needed. The website works in any browser.</p>
+
+      <section class="group">
+        <h2>Follow Munchify</h2>
+        <div class="list">
+          <a class="row" href="https://whatsapp.com/channel/0029VbAl4HJ3AzNahYhXgi0H" target="_blank" rel="noopener">
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <div><div class="t">WhatsApp channel</div><div class="s">Offers and order updates</div></div>
+            <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="row" href="https://instagram.com/munchify.delivery" target="_blank" rel="noopener">
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+            <div><div class="t">Instagram</div><div class="s">@munchify.delivery</div></div>
+            <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <div class="qr">
+        <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;margin=0&amp;data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.munchify.app%26pcampaignid%3Dweb_share&amp;color=1C1A17&amp;bgcolor=FFFFFF" alt="QR code for the Munchify app on Google Play" width="112" height="112">
+        <div>
+          <div class="t">On a computer?</div>
+          <div class="s">Scan this with your phone camera to open the app on Google Play.</div>
+        </div>
+      </div>
+
+      <button class="share" id="shareBtn" type="button">Share this page</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Maseno and Kisumu</span>
+      <a href="https://munchify.co.ke">Ride or partner with Munchify</a>
+      <span>© 2026 Munchify Delivery Services</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Mouse spotlight glow effect on cards
-    document.querySelectorAll('.link-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
-
-    // QR Code Modal handling
-    const openQrBtn = document.getElementById('openQrBtn');
-    const closeQrBtn = document.getElementById('closeQrBtn');
-    const qrModal = document.getElementById('qrModal');
-    const qrImage = document.getElementById('qrImage');
-
-    const appUrl = "https://play.google.com/store/apps/details?id=com.munchify.app&pcampaignid=web_share";
-    // Generate QR code using quickchart API
-    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(appUrl)}&color=0B0B10&bgcolor=FFFFFF`;
-
-    openQrBtn.addEventListener('click', () => {
-      qrModal.classList.add('active');
-    });
-
-    closeQrBtn.addEventListener('click', () => {
-      qrModal.classList.remove('active');
-    });
-
-    qrModal.addEventListener('click', (e) => {
-      if (e.target === qrModal) {
-        qrModal.classList.remove('active');
-      }
-    });
-
-    // Share & Toast
-    const shareBtn = document.getElementById('shareBtn');
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toastMsg');
-
+    var toast = document.getElementById("toast");
     function showToast(msg) {
-      toastMsg.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(function () { toast.classList.remove("show"); }, 2500);
     }
-
-    shareBtn.addEventListener('click', async () => {
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: 'Munchify — Campus Fuel, Delivered Hot',
-            text: 'Get the Munchify App, order food, and join the campus delivery community in Maseno & Kisumu!',
-            url: window.location.href
-          });
-        } catch (err) {
-          // User cancelled or share failed, fallback to copy
-          copyLink();
-        }
-      } else {
-        copyLink();
-      }
-    });
-
     function copyLink() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        showToast('Page link copied to clipboard!');
-      }).catch(() => {
-        showToast('Copied: ' + window.location.href);
-      });
+      navigator.clipboard.writeText(location.href)
+        .then(function () { showToast("Link copied"); })
+        .catch(function () { showToast(location.href); });
     }
+    document.getElementById("shareBtn").addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: location.href }).catch(copyLink);
+      } else { copyLink(); }
+    });
   </script>
 </body>
 </html>
